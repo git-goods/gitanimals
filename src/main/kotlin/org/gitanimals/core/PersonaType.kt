@@ -2605,6 +2605,69 @@ enum class PersonaType(
             .toString()
     },
 
+    GINGERBREAD_SMILE(0.0) {
+        override fun loadSvg(name: String, animationId: Long, level: Long, mode: Mode): String {
+            return gingerbreadSmileSvg.replace("*{act}", act(animationId))
+                .replace("*{id}", animationId.toString())
+                .replace("*{level}", level.toSvg(14.0, 2.0))
+                .replace(
+                    "*{levelx}",
+                    (-5 + -1 * (level.toString().length)).toString()
+                )
+                .replace("*{username}", name.toSvg(14.0, 25.0))
+                .replace(
+                    "*{usernamex}",
+                    (20 + (-3 * name.length)).toString()
+                )
+        }
+
+        override fun act(id: Long, flippedWidth: Double): String = StringBuilder()
+            .moveRandomly("gingerbread-smile", id, 20, "180s", 7, 22.5)
+            .toString()
+    },
+
+    GINGERBREAD_DOT(0.0) {
+        override fun loadSvg(name: String, animationId: Long, level: Long, mode: Mode): String {
+            return gingerbreadDotSvg.replace("*{act}", act(animationId))
+                .replace("*{id}", animationId.toString())
+                .replace("*{level}", level.toSvg(14.0, 2.0))
+                .replace(
+                    "*{levelx}",
+                    (-5 + -1 * (level.toString().length)).toString()
+                )
+                .replace("*{username}", name.toSvg(14.0, 25.0))
+                .replace(
+                    "*{usernamex}",
+                    (20 + (-3 * name.length)).toString()
+                )
+        }
+
+        override fun act(id: Long, flippedWidth: Double): String = StringBuilder()
+            .moveRandomly("gingerbread-dot", id, 20, "180s", 7, 22.5)
+            .toString()
+    },
+
+    GINGERBREAD_ICING(0.0) {
+        override fun loadSvg(name: String, animationId: Long, level: Long, mode: Mode): String {
+            return gingerbreadIcingSvg.replace("*{act}", act(animationId))
+                .replace("*{id}", animationId.toString())
+                .replace("*{level}", level.toSvg(14.0, 2.0))
+                .replace(
+                    "*{levelx}",
+                    (-5 + -1 * (level.toString().length)).toString()
+                )
+                .replace("*{username}", name.toSvg(14.0, 25.0))
+                .replace(
+                    "*{usernamex}",
+                    (20 + (-3 * name.length)).toString()
+                )
+        }
+
+        override fun act(id: Long, flippedWidth: Double): String = StringBuilder()
+            .moveRandomly("gingerbread-icing", id, 20, "180s", 7, 22.5)
+            .toString()
+    },
+
     RUDOLPH(0.001 * 5) { // 이벤트 기간 5배 이벤트
         override fun loadSvg(name: String, animationId: Long, level: Long, mode: Mode): String {
             return rudolphSvg.replace("*{act}", act(animationId))

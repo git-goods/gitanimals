@@ -377,6 +377,15 @@ val polarBearSvg: String = ClassPathResource("persona/animal/polar-bear.svg")
 val gingerbreadSvg: String = ClassPathResource("persona/animal/gingerbread.svg")
     .getContentAsString(Charset.defaultCharset())
 
+val gingerbreadSmileSvg: String = ClassPathResource("persona/animal/gingerbread-smile.svg")
+    .getContentAsString(Charset.defaultCharset())
+
+val gingerbreadDotSvg: String = ClassPathResource("persona/animal/gingerbread-dot.svg")
+    .getContentAsString(Charset.defaultCharset())
+
+val gingerbreadIcingSvg: String = ClassPathResource("persona/animal/gingerbread-icing.svg")
+    .getContentAsString(Charset.defaultCharset())
+
 val capybaraCarrotSvg: String = ClassPathResource("persona/animal/capybara-carrot.svg")
     .getContentAsString(Charset.defaultCharset())
 
