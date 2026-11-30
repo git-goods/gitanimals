@@ -371,6 +371,9 @@ val shibaKingSvg: String = ClassPathResource("persona/animal/shiba-king.svg")
 val capybaraSvg: String = ClassPathResource("persona/animal/capybara.svg")
     .getContentAsString(Charset.defaultCharset())
 
+val polarBearSvg: String = ClassPathResource("persona/animal/polar-bear.svg")
+    .getContentAsString(Charset.defaultCharset())
+
 val capybaraCarrotSvg: String = ClassPathResource("persona/animal/capybara-carrot.svg")
     .getContentAsString(Charset.defaultCharset())
 
