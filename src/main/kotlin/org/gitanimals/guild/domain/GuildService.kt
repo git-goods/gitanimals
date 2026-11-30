@@ -120,6 +120,18 @@ class GuildService(
         guild.leave(userId)
     }
 
+    /** @return 남은 멤버가 없어 해산된 길드의 아이디 */
+    @Transactional
+    fun deleteUser(userId: Long): List<Long> {
+        val (disbandedGuilds, remainGuilds) = guildRepository.findAllByLeaderOrMemberOrWaitMember(userId)
+            .partition { it.isDisbandedWithout(userId) }
+
+        remainGuilds.forEach { it.removeUser(userId) }
+        guildRepository.deleteAll(disbandedGuilds)
+
+        return disbandedGuilds.map { it.id }
+    }
+
     fun getGuildById(id: Long, vararg lazyLoading: (Guild) -> Unit): Guild {
         val guild = guildRepository.findByIdOrNull(id)
             ?: throw IllegalArgumentException("Cannot fint guild by id \"$id\"")

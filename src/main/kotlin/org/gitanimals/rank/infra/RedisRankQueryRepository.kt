@@ -3,6 +3,7 @@ package org.gitanimals.rank.infra
 import org.gitanimals.rank.domain.RankId
 import org.gitanimals.rank.domain.RankQueryRepository
 import org.gitanimals.rank.domain.RankQueryRepository.RankQueryResponse
+import org.gitanimals.rank.domain.event.RankDeleted
 import org.gitanimals.rank.domain.event.RankUpdated
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Qualifier
@@ -70,6 +71,22 @@ class RedisRankQueryRepository(
             rankId = rankUpdated.rankId,
             score = rankUpdated.score,
         )
+    }
+
+    @TransactionalEventListener(
+        value = [RankDeleted::class],
+        phase = TransactionPhase.AFTER_COMMIT,
+    )
+    fun handleDeletedRankEvent(rankDeleted: RankDeleted) {
+        deleteRank(
+            rankType = rankDeleted.type,
+            rankId = rankDeleted.rankId,
+        )
+    }
+
+    override fun deleteRank(rankType: RankQueryRepository.RankType, rankId: RankId) {
+        redisTemplate.opsForZSet()
+            .remove(rankType.name, rankId.value.toString())
     }
 
     override fun initialRank(rankType: RankQueryRepository.RankType) {

@@ -46,6 +46,16 @@ interface GuildRepository : JpaRepository<Guild, Long> {
     )
     fun findAllGuildByUsernameWithMembers(@Param("username") username: String): List<Guild>
 
+    @Query(
+        """
+            select distinct g from Guild as g
+            left join g.members as m
+            left join g.waitMembers as wm
+            where g.leader.userId = :userId or m.userId = :userId or wm.userId = :userId
+        """
+    )
+    fun findAllByLeaderOrMemberOrWaitMember(@Param("userId") userId: Long): List<Guild>
+
     @Query("select g from Guild as g")
     fun findAllWithLimit(pageable: Pageable): List<Guild>
 

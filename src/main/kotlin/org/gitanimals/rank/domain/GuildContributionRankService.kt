@@ -1,6 +1,7 @@
 package org.gitanimals.rank.domain
 
 import jakarta.transaction.Transactional
+import org.gitanimals.rank.domain.event.RankDeleted
 import org.gitanimals.rank.domain.event.RankUpdated
 import org.gitanimals.rank.domain.response.RankResponse
 import org.springframework.context.ApplicationEventPublisher
@@ -47,6 +48,19 @@ class GuildContributionRankService(
                 name = it.guildName,
             )
         }.sortedBy { it.rank }
+    }
+
+    @Transactional
+    fun deleteByGuildIdIfExists(guildId: Long) {
+        val guildRank = guildContributionRankRepository.findByGuildId(guildId) ?: return
+
+        guildContributionRankRepository.delete(guildRank)
+        eventPublisher.publishEvent(
+            RankDeleted(
+                type = RankQueryRepository.RankType.WEEKLY_GUILD_CONTRIBUTIONS,
+                rankId = RankId(guildRank.id),
+            )
+        )
     }
 
     @Transactional

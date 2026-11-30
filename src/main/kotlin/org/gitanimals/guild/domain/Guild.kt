@@ -31,7 +31,7 @@ class Guild(
     private var body: String,
 
     @Embedded
-    private val leader: Leader,
+    private var leader: Leader,
 
     @Enumerated(EnumType.STRING)
     @Column(name = "farm_type", nullable = false, columnDefinition = "TEXT")
@@ -232,6 +232,24 @@ class Guild(
         }
 
         members.removeIf { it.userId == userId }
+    }
+
+    fun isDisbandedWithout(userId: Long): Boolean =
+        leader.userId == userId && members.none { it.userId != userId }
+
+    fun removeUser(userId: Long) {
+        require(isDisbandedWithout(userId).not()) {
+            "Cannot remove user cause there is no member to hand over leader. guildId: \"$id\", userId: \"$userId\""
+        }
+
+        members.removeIf { it.userId == userId }
+        waitMembers.removeIf { it.userId == userId }
+
+        if (leader.userId == userId) {
+            val newLeader = members.maxBy { it.getContributions() }
+            leader = newLeader.toLeader()
+            members.remove(newLeader)
+        }
     }
 
     fun updateUserName(previousName: String, changeName: String) {

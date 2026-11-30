@@ -43,6 +43,14 @@ class Member(
         this.contributions = contributions
     }
 
+    fun toLeader(): Leader = Leader(
+        userId = userId,
+        name = name,
+        personaId = personaId,
+        personaType = personaType,
+        contributions = contributions,
+    )
+
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is Member) return false
