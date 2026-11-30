@@ -186,13 +186,19 @@ class UserService(
     fun deleteByName(name: String) = userRepository.deleteByName(name)
 
     @Transactional
-    fun deleteUserIfExists(name: String, entryPoint: EntryPoint, authenticationId: String) {
-        val user = userRepository.findByEntryPointAndAuthenticationId(entryPoint, authenticationId)
-            // authInfo가 있는 유저를 이름으로 찾으면, 이름을 바꾼 다른 유저가 삭제될 수 있다.
-            ?: userRepository.findByName(name)?.takeUnless { it.isAuthInfoSet() }
-            ?: return
+    fun deleteByAuthInfoIfExists(entryPoint: EntryPoint, authenticationId: String) {
+        userRepository.findByEntryPointAndAuthenticationId(entryPoint, authenticationId)
+            ?.let { userRepository.delete(it) }
+    }
 
-        userRepository.delete(user)
+    fun existsWithoutAuthInfo(name: String): Boolean =
+        userRepository.findByName(name)?.isAuthInfoSet() == false
+
+    @Transactional
+    fun deleteWithoutAuthInfoIfExists(name: String) {
+        userRepository.findByName(name)
+            ?.takeUnless { it.isAuthInfoSet() }
+            ?.let { userRepository.delete(it) }
     }
 
     fun getByNameWithLazyLoading(name: String, vararg lazyLoading: (User) -> Unit): User {

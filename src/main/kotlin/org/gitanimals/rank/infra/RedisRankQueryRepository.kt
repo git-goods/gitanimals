@@ -73,11 +73,24 @@ class RedisRankQueryRepository(
         )
     }
 
+    // AFTER_COMMIT의 예외는 호출자에게 전달되지 않는다. 커밋 전에 지워서 실패하면 롤백한다.
+    @TransactionalEventListener(
+        value = [RankDeleted::class],
+        phase = TransactionPhase.BEFORE_COMMIT,
+    )
+    fun handleDeletedRankEvent(rankDeleted: RankDeleted) {
+        deleteRank(
+            rankType = rankDeleted.type,
+            rankId = rankDeleted.rankId,
+        )
+    }
+
+    // 커밋 전에 다른 요청이 다시 추가한 랭킹을 지운다.
     @TransactionalEventListener(
         value = [RankDeleted::class],
         phase = TransactionPhase.AFTER_COMMIT,
     )
-    fun handleDeletedRankEvent(rankDeleted: RankDeleted) {
+    fun handleCommittedDeletedRankEvent(rankDeleted: RankDeleted) {
         deleteRank(
             rankType = rankDeleted.type,
             rankId = rankDeleted.rankId,

@@ -17,7 +17,7 @@ class UserContributionRankService(
     private val logger = LoggerFactory.getLogger(this::class.simpleName)
 
     @Transactional
-    fun updateContribution(updateUserContributionRank: UserContributionRank) {
+    fun updateContribution(updateUserContributionRank: UserContributionRank): UserContributionRank {
         val userRank = runCatching {
             userContributionRankRepository.findByUserId(updateUserContributionRank.userId)?.also {
                 it.weeklyContributions = updateUserContributionRank.weeklyContributions
@@ -34,6 +34,8 @@ class UserContributionRankService(
                 score = userRank.weeklyContributions,
             )
         )
+
+        return userRank
     }
 
     fun findAllByRankIds(rankWithId: Map<Int, Long>): List<RankResponse> {

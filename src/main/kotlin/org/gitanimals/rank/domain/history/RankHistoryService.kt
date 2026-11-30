@@ -32,7 +32,6 @@ class RankHistoryService(
     }
 
     @Transactional
-    @CacheEvict(cacheNames = ["find_top3_history_by_rank_type"], allEntries = true)
     fun anonymizeUser(userId: Long) {
         rankHistoryRepository.anonymizeWinner(
             winnerId = userId,
@@ -41,6 +40,9 @@ class RankHistoryService(
             anonymousName = ANONYMOUS_NAME,
         )
     }
+
+    @CacheEvict(cacheNames = ["find_top3_history_by_rank_type"], allEntries = true)
+    fun evictTop3History() = Unit
 
     @Cacheable(cacheNames = ["find_top3_history_by_rank_type"])
     fun findTop3HistoryByRankType(rankType: RankType): List<RankHistory> {

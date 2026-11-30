@@ -14,7 +14,7 @@ class GuildContributionRankService(
 ) {
 
     @Transactional
-    fun updateContribution(updatedGuildContributionRank: GuildContributionRank) {
+    fun updateContribution(updatedGuildContributionRank: GuildContributionRank): GuildContributionRank {
         val guildRank = runCatching {
             guildContributionRankRepository.findByGuildId(updatedGuildContributionRank.guildId)
                 ?.also {
@@ -32,6 +32,8 @@ class GuildContributionRankService(
                 score = guildRank.weeklyContributions,
             )
         )
+
+        return guildRank
     }
 
     fun findAllByRankIds(rankWithId: Map<Int, Long>): List<RankResponse> {
@@ -52,7 +54,7 @@ class GuildContributionRankService(
 
     @Transactional
     fun deleteByGuildIdIfExists(guildId: Long) {
-        val guildRank = guildContributionRankRepository.findByGuildId(guildId) ?: return
+        val guildRank = guildContributionRankRepository.findByGuildIdForUpdate(guildId) ?: return
 
         guildContributionRankRepository.delete(guildRank)
         eventPublisher.publishEvent(

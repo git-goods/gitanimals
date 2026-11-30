@@ -1,5 +1,8 @@
 package org.gitanimals.rank.app
 
+import org.gitanimals.rank.domain.DeletedUserRepository
+import org.gitanimals.rank.domain.RankId
+import org.gitanimals.rank.domain.RankQueryRepository
 import org.gitanimals.rank.domain.UserContributionRank
 import org.gitanimals.rank.domain.UserContributionRankService
 import org.slf4j.LoggerFactory
@@ -13,6 +16,8 @@ class UpdateUserContributionFacade(
     private val identityApi: IdentityApi,
     private val rankContributionApi: RankContributionApi,
     private val userContributionRankService: UserContributionRankService,
+    private val deletedUserRepository: DeletedUserRepository,
+    private val rankQueryRepository: RankQueryRepository,
 ) {
 
     private val logger = LoggerFactory.getLogger(this::class.simpleName)
@@ -45,7 +50,17 @@ class UpdateUserContributionFacade(
             weeklyContributions = weeklyContributions.toLong(),
         )
 
-        userContributionRankService.updateContribution(updatedUserContributionRank)
+        val userRank = userContributionRankService.updateContribution(updatedUserContributionRank)
+
+        // 저장하는 동안 유저가 탈퇴할 수 있어, 저장한 뒤에 확인한다.
+        if (deletedUserRepository.isMarked(userRank.userId)) {
+            userContributionRankService.deleteByUserIdIfExists(userRank.userId)
+            rankQueryRepository.deleteRank(
+                rankType = RankQueryRepository.RankType.WEEKLY_USER_CONTRIBUTIONS,
+                rankId = RankId(userRank.id),
+            )
+            return
+        }
         logger.info("[UpdateUserContributionFacade] update user weekly contributions. username: \"$username\", updated contributions: $weeklyContributions")
     }
 }

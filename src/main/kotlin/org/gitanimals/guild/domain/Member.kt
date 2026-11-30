@@ -9,6 +9,7 @@ import org.gitanimals.core.PersonaType
     name = "member",
     indexes = [
         Index(name = "member_idx_name", columnList = "user_name"),
+        Index(name = "member_idx_user_id", columnList = "user_id"),
     ]
 )
 class Member(

@@ -14,6 +14,7 @@ import org.hibernate.annotations.BatchSize
     indexes = [
         Index(name = "guild_idx_title", unique = true, columnList = "title"),
         Index(name = "guild_idx_leader_name", columnList = "name"),
+        Index(name = "guild_idx_leader_id", columnList = "leader_id"),
     ]
 )
 class Guild(
@@ -248,7 +249,8 @@ class Guild(
         if (leader.userId == userId) {
             val newLeader = members.maxBy { it.getContributions() }
             leader = newLeader.toLeader()
-            members.remove(newLeader)
+            members.removeIf { it.userId == newLeader.userId }
+            waitMembers.removeIf { it.userId == newLeader.userId }
         }
     }
 
