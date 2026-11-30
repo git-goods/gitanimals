@@ -3,6 +3,7 @@ package org.gitanimals.rank.infra
 import org.gitanimals.rank.domain.RankId
 import org.gitanimals.rank.domain.RankQueryRepository
 import org.gitanimals.rank.domain.RankQueryRepository.RankQueryResponse
+import org.gitanimals.rank.domain.event.RankDeleted
 import org.gitanimals.rank.domain.event.RankUpdated
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Qualifier
@@ -70,6 +71,35 @@ class RedisRankQueryRepository(
             rankId = rankUpdated.rankId,
             score = rankUpdated.score,
         )
+    }
+
+    // AFTER_COMMIT의 예외는 호출자에게 전달되지 않는다. 커밋 전에 지워서 실패하면 롤백한다.
+    @TransactionalEventListener(
+        value = [RankDeleted::class],
+        phase = TransactionPhase.BEFORE_COMMIT,
+    )
+    fun handleDeletedRankEvent(rankDeleted: RankDeleted) {
+        deleteRank(
+            rankType = rankDeleted.type,
+            rankId = rankDeleted.rankId,
+        )
+    }
+
+    // 커밋 전에 다른 요청이 다시 추가한 랭킹을 지운다.
+    @TransactionalEventListener(
+        value = [RankDeleted::class],
+        phase = TransactionPhase.AFTER_COMMIT,
+    )
+    fun handleCommittedDeletedRankEvent(rankDeleted: RankDeleted) {
+        deleteRank(
+            rankType = rankDeleted.type,
+            rankId = rankDeleted.rankId,
+        )
+    }
+
+    override fun deleteRank(rankType: RankQueryRepository.RankType, rankId: RankId) {
+        redisTemplate.opsForZSet()
+            .remove(rankType.name, rankId.value.toString())
     }
 
     override fun initialRank(rankType: RankQueryRepository.RankType) {

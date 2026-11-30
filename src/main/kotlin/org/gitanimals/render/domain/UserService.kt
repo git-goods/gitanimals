@@ -185,6 +185,22 @@ class UserService(
     @Transactional
     fun deleteByName(name: String) = userRepository.deleteByName(name)
 
+    @Transactional
+    fun deleteByAuthInfoIfExists(entryPoint: EntryPoint, authenticationId: String) {
+        userRepository.findByEntryPointAndAuthenticationId(entryPoint, authenticationId)
+            ?.let { userRepository.delete(it) }
+    }
+
+    fun existsWithoutAuthInfo(name: String): Boolean =
+        userRepository.findByName(name)?.isAuthInfoSet() == false
+
+    @Transactional
+    fun deleteWithoutAuthInfoIfExists(name: String) {
+        userRepository.findByName(name)
+            ?.takeUnless { it.isAuthInfoSet() }
+            ?.let { userRepository.delete(it) }
+    }
+
     fun getByNameWithLazyLoading(name: String, vararg lazyLoading: (User) -> Unit): User {
         val user = getUserByName(name)
 

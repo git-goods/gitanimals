@@ -9,6 +9,7 @@ import org.gitanimals.core.PersonaType
     name = "member",
     indexes = [
         Index(name = "member_idx_name", columnList = "user_name"),
+        Index(name = "member_idx_user_id", columnList = "user_id"),
     ]
 )
 class Member(
@@ -42,6 +43,14 @@ class Member(
     fun setContributions(contributions: Long) {
         this.contributions = contributions
     }
+
+    fun toLeader(): Leader = Leader(
+        userId = userId,
+        name = name,
+        personaId = personaId,
+        personaType = personaType,
+        contributions = contributions,
+    )
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

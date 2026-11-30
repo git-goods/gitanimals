@@ -2,8 +2,8 @@ package org.gitanimals.rank.infra.listener
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.gitanimals.core.redis.TraceableMessageListener
+import org.gitanimals.rank.app.UpdateGuildContributionFacade
 import org.gitanimals.rank.domain.GuildContributionRank
-import org.gitanimals.rank.domain.GuildContributionRankService
 import org.gitanimals.rank.infra.event.GuildContributionUpdated
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Qualifier
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component
 @Component
 class RankUpdateGuildContributionMessageListener(
     private val objectMapper: ObjectMapper,
-    private val guildContributionService: GuildContributionRankService,
+    private val updateGuildContributionFacade: UpdateGuildContributionFacade,
     @Qualifier("gitanimalsRedisTemplate") private val redisTemplate: StringRedisTemplate,
 ) : TraceableMessageListener(
     listenerName = "RankUpdateGuildContributionMessageListener",
@@ -38,7 +38,7 @@ class RankUpdateGuildContributionMessageListener(
                 weeklyContributions = guildContributionUpdated.updatedContributions,
             )
 
-            guildContributionService.updateContribution(updatedGuildContributionRank)
+            updateGuildContributionFacade.updateContribution(updatedGuildContributionRank)
         }.onFailure {
             logger.error("Cannot update guild contributions by message: $message", it)
             throw it

@@ -14,6 +14,7 @@ import org.hibernate.annotations.BatchSize
     indexes = [
         Index(name = "guild_idx_title", unique = true, columnList = "title"),
         Index(name = "guild_idx_leader_name", columnList = "name"),
+        Index(name = "guild_idx_leader_id", columnList = "leader_id"),
     ]
 )
 class Guild(
@@ -31,7 +32,7 @@ class Guild(
     private var body: String,
 
     @Embedded
-    private val leader: Leader,
+    private var leader: Leader,
 
     @Enumerated(EnumType.STRING)
     @Column(name = "farm_type", nullable = false, columnDefinition = "TEXT")
@@ -232,6 +233,25 @@ class Guild(
         }
 
         members.removeIf { it.userId == userId }
+    }
+
+    fun isDisbandedWithout(userId: Long): Boolean =
+        leader.userId == userId && members.none { it.userId != userId }
+
+    fun removeUser(userId: Long) {
+        require(isDisbandedWithout(userId).not()) {
+            "Cannot remove user cause there is no member to hand over leader. guildId: \"$id\", userId: \"$userId\""
+        }
+
+        members.removeIf { it.userId == userId }
+        waitMembers.removeIf { it.userId == userId }
+
+        if (leader.userId == userId) {
+            val newLeader = members.maxBy { it.getContributions() }
+            leader = newLeader.toLeader()
+            members.removeIf { it.userId == newLeader.userId }
+            waitMembers.removeIf { it.userId == newLeader.userId }
+        }
     }
 
     fun updateUserName(previousName: String, changeName: String) {
