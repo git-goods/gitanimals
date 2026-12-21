@@ -2,6 +2,7 @@ package org.gitanimals.render.infra
 
 import org.gitanimals.core.ratelimit.RateLimitable
 import org.gitanimals.render.app.ContributionApi
+import org.gitanimals.render.domain.recap.DailyContribution
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.beans.factory.annotation.Value
@@ -116,6 +117,37 @@ class GithubContributionApi(
             }
     }
 
+    override fun getDailyContributions(username: String, year: Int): List<DailyContribution> =
+        rateLimiter.acquire {
+            return@acquire restClient.post()
+                .header(HttpHeaders.AUTHORIZATION, "Bearer $token")
+                .body(
+                    mapOf(
+                        "query" to contributionCalendarByYearQuery
+                            .replaceFirst(NAME_FIX, username)
+                            .replace(YEAR_FIX, year.toString())
+                    )
+                )
+                .exchange { _, response ->
+                    assertIsSuccess(response)
+
+                    val calendarResponse =
+                        response.bodyTo(ContributionCalendarQueryResponse::class.java)!!
+                    val rateLimit = calendarResponse.data.rateLimit
+
+                    rateLimiter.update(
+                        RateLimitable.RateLimit(
+                            limit = rateLimit.limit,
+                            remaining = rateLimit.remaining,
+                            resetAt = rateLimit.resetAt,
+                            used = rateLimit.used,
+                        )
+                    )
+
+                    return@exchange calendarResponse.toDailyContributions()
+                }
+        }
+
     private fun assertIsSuccess(response: RestClient.RequestHeadersSpec.ConvertibleClientHttpResponse) {
         require(response.statusCode.is2xxSuccessful) {
             "Bad request cause status : \"${response.statusText}\" message : \"${
@@ -172,6 +204,10 @@ class GithubContributionApi(
 
         private val contributionYearQuery: String =
             ClassPathResource("github-graphql/contribution-year.graphql")
+                .getContentAsString(Charset.defaultCharset())
+
+        private val contributionCalendarByYearQuery =
+            ClassPathResource("github-graphql/contribution-calendar-by-year.graphql")
                 .getContentAsString(Charset.defaultCharset())
 
         private val contributionCountByYearQuery =
