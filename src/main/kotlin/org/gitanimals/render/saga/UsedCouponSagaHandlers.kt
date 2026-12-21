@@ -25,6 +25,8 @@ class UsedCouponSagaHandlers(
     private companion object {
         private val acceptableCouponCodes = listOf(
             "NEW_USER_BONUS_PET",
+            "XMAS_2026",
+            "XMAS_2026_STAR_BONUS",
         )
     }
 }
