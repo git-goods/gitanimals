@@ -5,6 +5,7 @@ import io.kotest.core.annotation.DisplayName
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.shouldBe
 import org.gitanimals.render.domain.recap.DailyContribution
+import org.gitanimals.render.domain.recap.YearlyContributions
 import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder
 import java.time.LocalDate
 
@@ -13,8 +14,8 @@ internal class ContributionCalendarQueryResponseTest : DescribeSpec({
 
     val objectMapper = Jackson2ObjectMapperBuilder.json().build<com.fasterxml.jackson.databind.ObjectMapper>()
 
-    describe("toDailyContributions 메소드는") {
-        it("주 단위 응답을 날짜순 일별 기여로 편다") {
+    describe("toYearlyContributions 메소드는") {
+        it("주 단위 응답을 일별 기여로 펴고 작년 합계를 함께 돌려준다") {
             val response = objectMapper.readValue(
                 """
                 {
@@ -23,7 +24,6 @@ internal class ContributionCalendarQueryResponseTest : DescribeSpec({
                     "user": {
                       "contributionsCollection": {
                         "contributionCalendar": {
-                          "totalContributions": 10,
                           "weeks": [
                             {
                               "contributionDays": [
@@ -38,6 +38,9 @@ internal class ContributionCalendarQueryResponseTest : DescribeSpec({
                             }
                           ]
                         }
+                      },
+                      "lastYear": {
+                        "contributionCalendar": {"totalContributions": 10}
                       }
                     }
                   }
@@ -46,10 +49,13 @@ internal class ContributionCalendarQueryResponseTest : DescribeSpec({
                 ContributionCalendarQueryResponse::class.java,
             )
 
-            response.toDailyContributions() shouldBe listOf(
-                DailyContribution(LocalDate.parse("2026-01-01"), 3),
-                DailyContribution(LocalDate.parse("2026-01-02"), 0),
-                DailyContribution(LocalDate.parse("2026-01-03"), 7),
+            response.toYearlyContributions() shouldBe YearlyContributions(
+                days = listOf(
+                    DailyContribution(LocalDate.parse("2026-01-01"), 3),
+                    DailyContribution(LocalDate.parse("2026-01-02"), 0),
+                    DailyContribution(LocalDate.parse("2026-01-03"), 7),
+                ),
+                lastYearTotal = 10,
             )
         }
 
@@ -59,7 +65,7 @@ internal class ContributionCalendarQueryResponseTest : DescribeSpec({
                 ContributionCalendarQueryResponse::class.java,
             )
 
-            shouldThrowExactly<IllegalArgumentException> { response.toDailyContributions() }
+            shouldThrowExactly<IllegalArgumentException> { response.toYearlyContributions() }
         }
     }
 }) {

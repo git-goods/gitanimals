@@ -63,39 +63,24 @@ data class ContributionRecap(
             )
         }
 
-        private fun longestStreak(contributedDays: List<DailyContribution>): Streak? {
-            var longest: Streak? = null
-            var from: LocalDate? = null
-            var previous: LocalDate? = null
-            var length = 0
+        private fun longestStreak(contributedDays: List<DailyContribution>): Streak? =
+            contributedDays
+                // 날짜순 목록에서 (날짜 - 순번)은 연속된 날끼리 같다.
+                .mapIndexed { index, day -> day.date.minusDays(index.toLong()) to day.date }
+                .groupBy({ it.first }, { it.second })
+                .values
+                // maxByOrNull 은 동률이면 먼저 나온(이른) 구간을 고른다.
+                .maxByOrNull { it.size }
+                ?.let { Streak(from = it.first(), to = it.last(), days = it.size) }
 
-            contributedDays.forEach { day ->
-                if (previous != null && previous!!.plusDays(1) == day.date) {
-                    length += 1
-                } else {
-                    from = day.date
-                    length = 1
-                }
-                previous = day.date
-
-                if (longest == null || length > longest!!.days) {
-                    longest = Streak(from = from!!, to = day.date, days = length)
-                }
-            }
-
-            return longest
-        }
-
-        private fun topDayOfWeek(contributedDays: List<DailyContribution>, total: Int): TopDayOfWeek? {
-            val countByDayOfWeek = contributedDays
-                .groupBy { it.date.dayOfWeek }
-                .mapValues { (_, days) -> days.sumOf { it.count } }
-
-            return DayOfWeek.entries
-                .filter { it in countByDayOfWeek }
-                .maxByOrNull { countByDayOfWeek.getValue(it) }
-                ?.let { TopDayOfWeek(dayOfWeek = it, rate = percent(countByDayOfWeek.getValue(it), total)) }
-        }
+        private fun topDayOfWeek(contributedDays: List<DailyContribution>, total: Int): TopDayOfWeek? =
+            contributedDays
+                .groupingBy { it.date.dayOfWeek }
+                .fold(0) { sum, day -> sum + day.count }
+                // 월요일부터 정렬해 두면 동률일 때 앞선 요일이 뽑힌다.
+                .toSortedMap()
+                .maxByOrNull { it.value }
+                ?.let { (dayOfWeek, count) -> TopDayOfWeek(dayOfWeek = dayOfWeek, rate = percent(count, total)) }
 
         private fun percent(numerator: Int, denominator: Int): Int {
             if (denominator == 0) {

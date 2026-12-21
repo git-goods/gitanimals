@@ -67,6 +67,21 @@ internal class ContributionRecapTest : DescribeSpec({
             recap.months shouldBe List(12) { 0 }
         }
 
+        it("연속 기여 길이가 같으면 이른 쪽을 고른다") {
+            val recap = ContributionRecap.of(
+                2026,
+                days("2026-03-01", 1, 1, 0, 1, 1, 0, 1),
+                0,
+                LocalDate.parse("2026-12-31"),
+            )
+
+            recap.longestStreak shouldBe ContributionRecap.Streak(
+                LocalDate.parse("2026-03-01"),
+                LocalDate.parse("2026-03-02"),
+                2,
+            )
+        }
+
         it("요청한 연도가 아닌 날짜는 버린다") {
             val recap = ContributionRecap.of(
                 2026,

@@ -1,6 +1,7 @@
 package org.gitanimals.render.controller
 
 import org.gitanimals.core.ErrorResponse
+import org.gitanimals.render.app.GithubRateLimitExceededException
 import org.gitanimals.render.app.RecapFacade
 import org.gitanimals.render.app.response.RecapResponse
 import org.springframework.http.HttpStatus
@@ -16,14 +17,13 @@ class RecapController(
 ) {
 
     @GetMapping("/users/{username}/recaps/{year}")
-    @ResponseStatus(HttpStatus.OK)
     fun getRecap(
         @PathVariable("username") username: String,
         @PathVariable("year") year: Int,
     ): RecapResponse = recapFacade.getRecap(username, year)
 
-    @ExceptionHandler(IllegalArgumentException::class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    fun handleIllegalArgumentException(exception: IllegalArgumentException): ErrorResponse =
+    @ExceptionHandler(GithubRateLimitExceededException::class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    fun handleGithubRateLimitExceededException(exception: GithubRateLimitExceededException): ErrorResponse =
         ErrorResponse.from(exception)
 }
