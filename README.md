@@ -32,11 +32,11 @@
 50 종류가 넘는 펫을 뽑고 기르세요.
 <br>
 
-[홈페이지](https://gitanimals.org) 에서 펫을 거래하고, 배경을 구매하고 길드를 만들 수 있어요.
+[홈페이지](https://gitanimals.org?utm_source=github&utm_medium=readme&utm_campaign=gitanimals) 에서 펫을 거래하고, 배경을 구매하고 길드를 만들 수 있어요.
 
 </h4>
 <br>
-<a href="https://www.gitanimals.org/">
+<a href="https://www.gitanimals.org/?utm_source=github&utm_medium=readme&utm_campaign=gitanimals">
       <img
         src="https://render.gitanimals.org/guilds/668749238833660322/draw"
         width="600"
@@ -104,9 +104,9 @@ farm mode는 가지고 있는 모든 동물과 추가적인 정보를 보여줘�
 ### guild mode
 
 길드를 만들고 친구와 함께 펫을 키울 수 있어요.   
-[길드 만들러 가기](https://gitanimals.org/guild)
+[길드 만들러 가기](https://gitanimals.org/guild?utm_source=github&utm_medium=readme&utm_campaign=gitanimals)
 
-<a href="https://www.gitanimals.org/">
+<a href="https://www.gitanimals.org/?utm_source=github&utm_medium=readme&utm_campaign=gitanimals">
       <img src="https://render.gitanimals.org/guilds/668749238833660322/draw" width="300" alt="gitanimals"/>
 </a>
 
