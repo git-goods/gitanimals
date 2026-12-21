@@ -1,0 +1,109 @@
+<style>
+  *{act}
+
+  @keyframes gingerbread-*{id}-walk{0%{visibility:visible}25%,100%{visibility:hidden}}
+  #gingerbread-*{id}-walk-0{animation:gingerbread-*{id}-walk 0.72s step-end -0.72s infinite}
+  #gingerbread-*{id}-walk-1{animation:gingerbread-*{id}-walk 0.72s step-end -0.54s infinite}
+  #gingerbread-*{id}-walk-2{animation:gingerbread-*{id}-walk 0.72s step-end -0.36s infinite}
+  #gingerbread-*{id}-walk-3{animation:gingerbread-*{id}-walk 0.72s step-end -0.18s infinite}
+</style>
+<g id="gingerbread-*{id}" transform="translate(100, 100)">
+<g id="id">*{id}</g>
+<g id="contributions-wrap-*{id}">
+  <g id="contributions" transform="translate(-17, -35)" style="display:*{contribution-display};">
+    <g id="contribution-tag" transform="translate(-3, -1)">
+      <rect x="3" width="77" height="19" fill="white"/>
+      <rect x="1" y="1.26669" width="81" height="16.4667" fill="white"/>
+      <rect y="2.53333" width="83" height="13.9333" fill="white"/>
+    </g>
+    <path
+      d="M1 2.75H4V3.5H4.75V4.25H3.25V3.5H1.75V7.25H3.25V6.5H4.75V7.25H4V8H1V7.25H0.25V3.5H1V2.75ZM7 2.75H10V3.5H10.75V7.25H10V8H7V7.25H6.25V3.5H7V2.75ZM9.25 7.25V3.5H7.75V7.25H9.25ZM16 3.5H16.75V8H15.25V3.5H13.75V8H12.25V2.75H16V3.5ZM19 1.25H20.5V2.75H22.75V3.5H20.5V7.25H22.75V8H19.75V7.25H19V3.5H18.25V2.75H19V1.25ZM24.25 2.75H25.75V4.25H26.5V5H25.75V8H24.25V2.75ZM28.75 2.75V4.25H26.5V3.5H27.25V2.75H28.75ZM33.25 2H31.75V0.5H33.25V2ZM33.25 7.25H34.75V8H30.25V7.25H31.75V3.5H30.25V2.75H33.25V7.25ZM40 3.5H40.75V7.25H40V8H36.25V1.25H37.75V2.75H40V3.5ZM39.25 7.25V3.5H37.75V7.25H39.25ZM45.25 2.75H46.75V8H43V7.25H42.25V2.75H43.75V7.25H45.25V2.75ZM49 1.25H50.5V2.75H52.75V3.5H50.5V7.25H52.75V8H49.75V7.25H49V3.5H48.25V2.75H49V1.25ZM57.25 2H55.75V0.5H57.25V2ZM57.25 7.25H58.75V8H54.25V7.25H55.75V3.5H54.25V2.75H57.25V7.25ZM61 2.75H64V3.5H64.75V7.25H64V8H61V7.25H60.25V3.5H61V2.75ZM63.25 7.25V3.5H61.75V7.25H63.25ZM70 3.5H70.75V8H69.25V3.5H67.75V8H66.25V2.75H70V3.5ZM73 5H72.25V3.5H73V2.75H76.75V3.5H73.75V5H76V5.75H76.75V7.25H76V8H72.25V7.25H75.25V5.75H73V5Z"
+      fill="black"/>
+    <svg width="600" height="300" viewBox="0 0 200 100" fill="none" overflow="visible"
+      xmlns="http://www.w3.org/2000/svg">
+      <g id="contribution" transform="translate(*{contributionx}, 3.5)">
+        *{contribution}
+      </g>
+    </svg>
+  </g>
+</g>
+
+<g id="username-tag-wrap-*{id}">
+  <g id="username-tag" transform="translate(-17, -22.5)" style="display:*{username-tag-display};">
+    <rect x="3" width="77" height="9" fill="white"/>
+    <rect x="1" y="0.600006" width="81" height="7.8" fill="white"/>
+    <rect y="1.20001" width="83" height="6.6" fill="white"/>
+  </g>
+</g>
+
+<g id="username-wrap-*{id}">
+  <g id="username" transform="translate(*{usernamex}, -22)" style="display:*{username-display};">
+    <svg width="600" height="300" viewBox="0 0 2400 1200" fill="none" overflow="visible"
+      xmlns="http://www.w3.org/2000/svg">
+      *{username}
+    </svg>
+  </g>
+</g>
+
+<g id="level-tag-wrap-*{id}">
+  <g id="level-tag" transform="translate(-20, -14)" style="display:*{level-tag-display};">
+    <rect x="3" width="77" height="9" fill="white"/>
+    <rect x="1" y="0.600006" width="81" height="7.8" fill="white"/>
+    <rect y="1.20001" width="83" height="6.6" fill="white"/>
+  </g>
+</g>
+
+<g id="level-wrap-*{id}" style="display:*{level-display};">
+  <svg width="600" height="300" viewBox="0 0 200 100" fill="none" overflow="visible"
+    xmlns="http://www.w3.org/2000/svg">
+    <g id="level" transform="translate(*{levelx}, -4)">
+      <g transform="translate(10, -0.05)">
+        <path
+          d="M0.21875 0.03125H0.65625V1.78125H1.53125V2H0.21875V0.03125ZM2.1875 1.5625H1.96875V0.46875H2.40625V1.5625H2.84375V0.46875H3.28125V1.5625H3.0625V1.78125H2.84375V2H2.40625V1.78125H2.1875V1.5625Z"
+          fill="black"/>
+      </g>
+      *{level}
+    </g>
+  </svg>
+</g>
+
+<svg width="600" height="300" viewBox="0 0 200 100" fill="none" overflow="visible" shape-rendering="crispEdges">
+  <g id="gingerbread-*{id}-shadow" transform="translate(0, 0)"><path d="M4 14H12V15H4Z M5 15H11V16H5Z" fill="#2B4447" fill-opacity="0.1"/></g>
+  <g id="gingerbread-*{id}-walk-0" transform="translate(0, 0)">
+    <path fill="#C17B46" d="M5 1H11V2H5ZM3 2H12V3H3ZM3 3H13V4H3ZM3 4H8V5H3ZM9 4H11V5H9ZM12 4H13V5H12ZM3 5H8V6H3ZM9 5H11V6H9ZM12 5H13V6H12ZM3 6H6V7H3ZM7 6H13V7H7ZM4 7H9V8H4ZM11 7H13V8H11ZM6 8H12V9H6ZM2 9H12V10H2ZM13 9H14V10H13ZM1 10H2V11H1ZM3 10H8V11H3ZM9 10H12V11H9ZM13 10H14V11H13ZM3 11H4V12H3ZM5 11H12V12H5ZM5 12H8V13H5ZM9 12H12V13H9ZM8 14H11V15H8Z"/>
+    <path fill="#A56235" d="M2 4H3V5H2ZM2 5H3V6H2ZM2 6H3V7H2ZM3 7H4V8H3ZM4 8H6V9H4ZM1 11H2V12H1ZM4 11H5V12H4ZM4 12H5V13H4ZM4 14H6V15H4Z"/>
+    <path fill="#000000" d="M8 4H9V5H8ZM11 4H12V5H11ZM8 5H9V6H8ZM11 5H12V6H11Z"/>
+    <path fill="#FBB3BE" d="M6 6H7V7H6Z"/>
+    <path fill="#F7F7F7" d="M9 7H11V8H9ZM12 9H13V10H12ZM2 10H3V11H2ZM12 10H13V11H12ZM2 11H3V12H2ZM4 13H6V14H4ZM8 13H10V14H8Z"/>
+    <path fill="#FF6666" d="M8 10H9V11H8Z"/>
+    <path fill="#7FA65A" d="M8 12H9V13H8Z"/>
+  </g>
+  <g id="gingerbread-*{id}-walk-1" transform="translate(0, 0)">
+    <path fill="#C17B46" d="M5 0H11V1H5ZM3 1H12V2H3ZM3 2H13V3H3ZM3 3H8V4H3ZM9 3H11V4H9ZM12 3H13V4H12ZM3 4H8V5H3ZM9 4H11V5H9ZM12 4H13V5H12ZM3 5H6V6H3ZM7 5H13V6H7ZM4 6H9V7H4ZM11 6H13V7H11ZM6 7H12V8H6ZM2 8H13V9H2ZM1 9H2V10H1ZM3 9H8V10H3ZM9 9H12V10H9ZM13 9H14V10H13ZM3 10H4V11H3ZM5 10H12V11H5ZM13 10H14V11H13ZM5 11H8V12H5ZM9 11H12V12H9ZM5 12H7V13H5ZM5 14H7V15H5Z"/>
+    <path fill="#A56235" d="M2 3H3V4H2ZM2 4H3V5H2ZM2 5H3V6H2ZM3 6H4V7H3ZM4 7H6V8H4ZM1 10H2V11H1ZM4 10H5V11H4ZM4 11H5V12H4ZM8 12H10V13H8ZM8 13H10V14H8Z"/>
+    <path fill="#000000" d="M8 3H9V4H8ZM11 3H12V4H11ZM8 4H9V5H8ZM11 4H12V5H11Z"/>
+    <path fill="#FBB3BE" d="M6 5H7V6H6Z"/>
+    <path fill="#F7F7F7" d="M9 6H11V7H9ZM2 9H3V10H2ZM12 9H13V10H12ZM2 10H3V11H2ZM12 10H13V11H12ZM5 13H7V14H5Z"/>
+    <path fill="#FF6666" d="M8 9H9V10H8Z"/>
+    <path fill="#7FA65A" d="M8 11H9V12H8Z"/>
+  </g>
+  <g id="gingerbread-*{id}-walk-2" transform="translate(0, 0)">
+    <path fill="#C17B46" d="M5 1H11V2H5ZM3 2H12V3H3ZM3 3H13V4H3ZM3 4H8V5H3ZM9 4H11V5H9ZM12 4H13V5H12ZM3 5H8V6H3ZM9 5H11V6H9ZM12 5H13V6H12ZM3 6H6V7H3ZM7 6H13V7H7ZM4 7H9V8H4ZM11 7H13V8H11ZM6 8H12V9H6ZM1 9H2V10H1ZM3 9H13V10H3ZM3 10H8V11H3ZM9 10H12V11H9ZM13 10H14V11H13ZM5 11H12V12H5ZM13 11H14V12H13ZM5 12H8V13H5ZM9 12H12V13H9ZM4 14H6V15H4Z"/>
+    <path fill="#A56235" d="M2 4H3V5H2ZM2 5H3V6H2ZM2 6H3V7H2ZM3 7H4V8H3ZM4 8H6V9H4ZM1 10H2V11H1ZM4 11H5V12H4ZM4 12H5V13H4ZM8 14H11V15H8Z"/>
+    <path fill="#000000" d="M8 4H9V5H8ZM11 4H12V5H11ZM8 5H9V6H8ZM11 5H12V6H11Z"/>
+    <path fill="#FBB3BE" d="M6 6H7V7H6Z"/>
+    <path fill="#F7F7F7" d="M9 7H11V8H9ZM2 9H3V10H2ZM2 10H3V11H2ZM12 10H13V11H12ZM12 11H13V12H12ZM4 13H6V14H4ZM8 13H10V14H8Z"/>
+    <path fill="#FF6666" d="M8 10H9V11H8Z"/>
+    <path fill="#7FA65A" d="M8 12H9V13H8Z"/>
+  </g>
+  <g id="gingerbread-*{id}-walk-3" transform="translate(0, 0)">
+    <path fill="#C17B46" d="M5 0H11V1H5ZM3 1H12V2H3ZM3 2H13V3H3ZM3 3H8V4H3ZM9 3H11V4H9ZM12 3H13V4H12ZM3 4H8V5H3ZM9 4H11V5H9ZM12 4H13V5H12ZM3 5H6V6H3ZM7 5H13V6H7ZM4 6H9V7H4ZM11 6H13V7H11ZM6 7H12V8H6ZM2 8H13V9H2ZM1 9H2V10H1ZM3 9H8V10H3ZM9 9H12V10H9ZM13 9H14V10H13ZM3 10H4V11H3ZM5 10H12V11H5ZM13 10H14V11H13ZM5 11H8V12H5ZM9 11H12V12H9ZM5 12H7V13H5Z"/>
+    <path fill="#A56235" d="M2 3H3V4H2ZM2 4H3V5H2ZM2 5H3V6H2ZM3 6H4V7H3ZM4 7H6V8H4ZM1 10H2V11H1ZM4 10H5V11H4ZM4 11H5V12H4ZM8 12H10V13H8ZM8 14H10V15H8Z"/>
+    <path fill="#000000" d="M8 3H9V4H8ZM11 3H12V4H11ZM8 4H9V5H8ZM11 4H12V5H11Z"/>
+    <path fill="#FBB3BE" d="M6 5H7V6H6Z"/>
+    <path fill="#F7F7F7" d="M9 6H11V7H9ZM2 9H3V10H2ZM12 9H13V10H12ZM2 10H3V11H2ZM12 10H13V11H12ZM5 13H7V14H5ZM8 13H10V14H8Z"/>
+    <path fill="#FF6666" d="M8 9H9V10H8Z"/>
+    <path fill="#7FA65A" d="M8 11H9V12H8Z"/>
+  </g>
+</svg>
+</g>

@@ -73,6 +73,37 @@ internal class UsedCouponSagaHandlerTest(
                 }
             }
         }
+
+        listOf(
+            "XMAS_2026" to PersonaType.POLAR_BEAR,
+            "XMAS_2026_STAR_BONUS" to PersonaType.GINGERBREAD,
+        ).forEach { (code, persona) ->
+            context("$code 쿠폰의 CouponUsed commit event를 받으면") {
+                val sagaId = sagaManager.startSync()
+
+                val couponUsed = CouponUsed(
+                    userId = user.id,
+                    username = user.getName(),
+                    code = code,
+                    dynamic = persona.name,
+                )
+
+                it("${persona.name} 펫을 준다.") {
+                    sagaManager.commitSync(sagaId, couponUsed)
+
+                    Thread.sleep(1.seconds.inWholeMilliseconds)
+
+                    eventually(5.seconds) {
+                        val user = userRepository.findByIdOrNull(user.id)!!
+
+                        user.personas.shouldHaveSize(1)
+                            .should {
+                                it.first().getType() shouldBeEqual persona
+                            }
+                    }
+                }
+            }
+        }
     }
 }) {
     companion object {
