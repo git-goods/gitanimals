@@ -1,0 +1,26 @@
+query {
+    rateLimit {
+        limit
+        cost
+        remaining
+        resetAt
+        used
+    }
+    user(login: "*{name}") {
+        contributionsCollection(from: "*{year}-01-01T00:00:00Z", to: "*{year}-12-31T23:59:59Z") {
+            contributionCalendar {
+                weeks {
+                    contributionDays {
+                        date
+                        contributionCount
+                    }
+                }
+            }
+        }
+        lastYear: contributionsCollection(from: "*{last-year}-01-01T00:00:00Z", to: "*{last-year}-12-31T23:59:59Z") {
+            contributionCalendar {
+                totalContributions
+            }
+        }
+    }
+}
