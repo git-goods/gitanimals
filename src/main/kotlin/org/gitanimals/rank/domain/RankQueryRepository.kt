@@ -8,6 +8,8 @@ interface RankQueryRepository {
 
     fun updateRank(rankType: RankType, rankId: RankId, score: Long)
 
+    fun deleteRank(rankType: RankType, rankId: RankId)
+
     fun initialRank(rankType: RankType)
 
     fun getTotalRankCount(rankType: RankType): Int

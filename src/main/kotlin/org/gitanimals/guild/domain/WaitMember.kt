@@ -14,6 +14,7 @@ import org.gitanimals.core.PersonaType
             unique = true,
         ),
         Index(name = "wait_member_idx_name", columnList = "user_name"),
+        Index(name = "wait_member_idx_user_id", columnList = "user_id"),
     ]
 )
 class WaitMember(

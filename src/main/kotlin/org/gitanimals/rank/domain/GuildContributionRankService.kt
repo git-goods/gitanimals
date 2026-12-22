@@ -1,6 +1,7 @@
 package org.gitanimals.rank.domain
 
 import jakarta.transaction.Transactional
+import org.gitanimals.rank.domain.event.RankDeleted
 import org.gitanimals.rank.domain.event.RankUpdated
 import org.gitanimals.rank.domain.response.RankResponse
 import org.springframework.context.ApplicationEventPublisher
@@ -13,7 +14,7 @@ class GuildContributionRankService(
 ) {
 
     @Transactional
-    fun updateContribution(updatedGuildContributionRank: GuildContributionRank) {
+    fun updateContribution(updatedGuildContributionRank: GuildContributionRank): GuildContributionRank {
         val guildRank = runCatching {
             guildContributionRankRepository.findByGuildId(updatedGuildContributionRank.guildId)
                 ?.also {
@@ -31,6 +32,8 @@ class GuildContributionRankService(
                 score = guildRank.weeklyContributions,
             )
         )
+
+        return guildRank
     }
 
     fun findAllByRankIds(rankWithId: Map<Int, Long>): List<RankResponse> {
@@ -47,6 +50,19 @@ class GuildContributionRankService(
                 name = it.guildName,
             )
         }.sortedBy { it.rank }
+    }
+
+    @Transactional
+    fun deleteByGuildIdIfExists(guildId: Long) {
+        val guildRank = guildContributionRankRepository.findByGuildIdForUpdate(guildId) ?: return
+
+        guildContributionRankRepository.delete(guildRank)
+        eventPublisher.publishEvent(
+            RankDeleted(
+                type = RankQueryRepository.RankType.WEEKLY_GUILD_CONTRIBUTIONS,
+                rankId = RankId(guildRank.id),
+            )
+        )
     }
 
     @Transactional
