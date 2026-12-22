@@ -1,4 +1,4 @@
-package org.gitanimals.render.app
+package org.gitanimals.supports.recap
 
 import io.kotest.assertions.throwables.shouldThrowExactly
 import io.kotest.core.annotation.DisplayName
@@ -12,8 +12,6 @@ import org.gitanimals.core.JacksonConfig
 import org.gitanimals.core.clock
 import org.gitanimals.render.domain.UserService
 import org.gitanimals.render.domain.persona
-import org.gitanimals.render.domain.recap.DailyContribution
-import org.gitanimals.render.domain.recap.YearlyContributions
 import org.gitanimals.render.domain.user
 import java.time.Clock
 import java.time.Instant
@@ -24,8 +22,8 @@ import java.time.ZoneOffset
 internal class RecapFacadeTest : DescribeSpec({
 
     val userService = mockk<UserService>()
-    val contributionApi = mockk<ContributionApi>()
-    val facade = RecapFacade(userService = userService, contributionApi = contributionApi)
+    val githubRecapApi = mockk<GithubRecapApi>()
+    val facade = RecapFacade(userService = userService, githubRecapApi = githubRecapApi)
     val originalClock = clock
 
     beforeSpec { clock = Clock.fixed(Instant.parse("2026-12-21T00:00:00Z"), ZoneOffset.UTC) }
@@ -37,13 +35,13 @@ internal class RecapFacadeTest : DescribeSpec({
 
     fun stubSuccess() {
         every { userService.getUserByName("devxb") } returns userWithOnePersonaCreatedIn2026
-        every { contributionApi.getYearlyContributions("devxb", 2026) } returns YearlyContributions(
+        every { githubRecapApi.getYearlyContributions("devxb", 2026) } returns YearlyContributions(
             days = listOf(DailyContribution(LocalDate.parse("2026-01-01"), 3)),
             lastYearTotal = 10,
         )
     }
 
-    beforeEach { clearMocks(userService, contributionApi) }
+    beforeEach { clearMocks(userService, githubRecapApi) }
 
     describe("getRecap 메소드는") {
         it("기여와 펫을 합쳐 응답을 만든다") {
@@ -66,8 +64,8 @@ internal class RecapFacadeTest : DescribeSpec({
             val response = facade.getRecap("DEVXB", 2026)
 
             response.username shouldBe "devxb"
-            verify(exactly = 1) { contributionApi.getYearlyContributions("devxb", 2026) }
-            verify(exactly = 0) { contributionApi.getYearlyContributions("DEVXB", any()) }
+            verify(exactly = 1) { githubRecapApi.getYearlyContributions("devxb", 2026) }
+            verify(exactly = 0) { githubRecapApi.getYearlyContributions("DEVXB", any()) }
         }
 
         it("GitHub 이 생기기 전 연도는 거절한다") {
@@ -77,7 +75,7 @@ internal class RecapFacadeTest : DescribeSpec({
         it("미래 연도는 거절하고 GitHub 을 호출하지 않는다") {
             shouldThrowExactly<IllegalArgumentException> { facade.getRecap("devxb", 2027) }
 
-            verify(exactly = 0) { contributionApi.getYearlyContributions(any(), any()) }
+            verify(exactly = 0) { githubRecapApi.getYearlyContributions(any(), any()) }
         }
 
         it("없는 유저면 GitHub 을 호출하지 않는다") {
@@ -86,12 +84,12 @@ internal class RecapFacadeTest : DescribeSpec({
 
             shouldThrowExactly<IllegalArgumentException> { facade.getRecap("nobody", 2026) }
 
-            verify(exactly = 0) { contributionApi.getYearlyContributions(any(), any()) }
+            verify(exactly = 0) { githubRecapApi.getYearlyContributions(any(), any()) }
         }
 
         it("GitHub 호출이 실패하면 예외를 그대로 던진다") {
             every { userService.getUserByName("devxb") } returns userWithOnePersonaCreatedIn2026
-            every { contributionApi.getYearlyContributions("devxb", 2026) } throws
+            every { githubRecapApi.getYearlyContributions("devxb", 2026) } throws
                 IllegalArgumentException("Bad request")
 
             shouldThrowExactly<IllegalArgumentException> { facade.getRecap("devxb", 2026) }

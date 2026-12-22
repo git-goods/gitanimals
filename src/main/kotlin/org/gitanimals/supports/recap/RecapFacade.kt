@@ -1,9 +1,6 @@
-package org.gitanimals.render.app
+package org.gitanimals.supports.recap
 
-import org.gitanimals.render.app.response.RecapResponse
 import org.gitanimals.render.domain.UserService
-import org.gitanimals.render.domain.recap.ContributionRecap
-import org.gitanimals.render.domain.recap.PetRecap
 import org.springframework.cache.annotation.Cacheable
 import org.springframework.stereotype.Service
 import org.gitanimals.core.clock
@@ -12,7 +9,7 @@ import java.time.LocalDate
 @Service
 class RecapFacade(
     private val userService: UserService,
-    private val contributionApi: ContributionApi,
+    private val githubRecapApi: GithubRecapApi,
 ) {
 
     /**
@@ -21,7 +18,12 @@ class RecapFacade(
      * sync 로 같은 키의 동시 요청이 GitHub 을 한 번만 호출하게 한다.
      * 캐시 키는 소문자로 맞춘다. DB 조회가 대소문자를 가리지 않으면 표기만 바꾼 요청이 캐시를 비켜가 GitHub 을 다시 호출한다.
      */
-    @Cacheable(value = ["recap_cache"], key = "#username.trim().toLowerCase() + ':' + #year", sync = true)
+    @Cacheable(
+        cacheManager = "recapCacheManager",
+        cacheNames = ["recap_cache"],
+        key = "#username.trim().toLowerCase() + ':' + #year",
+        sync = true,
+    )
     fun getRecap(username: String, year: Int): RecapResponse {
         val today = LocalDate.now(clock)
         require(year in FIRST_GITHUB_YEAR..today.year) {
@@ -31,7 +33,7 @@ class RecapFacade(
         val user = userService.getUserByName(username)
         val name = user.getName()
 
-        val yearlyContributions = contributionApi.getYearlyContributions(name, year)
+        val yearlyContributions = githubRecapApi.getYearlyContributions(name, year)
 
         return RecapResponse.of(
             username = name,

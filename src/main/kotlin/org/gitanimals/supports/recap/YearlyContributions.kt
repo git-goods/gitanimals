@@ -1,4 +1,4 @@
-package org.gitanimals.render.domain.recap
+package org.gitanimals.supports.recap
 
 data class YearlyContributions(
     val days: List<DailyContribution>,

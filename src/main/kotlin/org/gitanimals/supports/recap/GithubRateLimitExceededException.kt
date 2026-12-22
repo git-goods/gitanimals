@@ -1,3 +1,3 @@
-package org.gitanimals.render.app
+package org.gitanimals.supports.recap
 
 class GithubRateLimitExceededException(message: String) : RuntimeException(message)

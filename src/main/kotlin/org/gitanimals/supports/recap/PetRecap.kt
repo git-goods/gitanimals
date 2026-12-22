@@ -1,4 +1,4 @@
-package org.gitanimals.render.domain.recap
+package org.gitanimals.supports.recap
 
 import org.gitanimals.render.domain.Persona
 import java.time.ZoneOffset

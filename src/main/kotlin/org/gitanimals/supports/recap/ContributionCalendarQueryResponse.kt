@@ -1,8 +1,7 @@
-package org.gitanimals.render.infra
+package org.gitanimals.supports.recap
 
-import org.gitanimals.render.domain.recap.DailyContribution
-import org.gitanimals.render.domain.recap.YearlyContributions
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 internal class ContributionCalendarQueryResponse(val data: Data) {
 
@@ -20,9 +19,16 @@ internal class ContributionCalendarQueryResponse(val data: Data) {
     }
 
     class Data(
-        val rateLimit: GithubContributionApi.RateLimit,
+        val rateLimit: RateLimit,
         val user: User?,
     ) {
+        class RateLimit(
+            val limit: Int,
+            val remaining: Int,
+            val resetAt: LocalDateTime,
+            val used: Int,
+        )
+
         class User(
             val contributionsCollection: ContributionsCollection,
             val lastYear: LastYear,

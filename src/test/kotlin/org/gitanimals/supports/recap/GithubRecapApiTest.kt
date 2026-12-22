@@ -1,4 +1,4 @@
-package org.gitanimals.render.infra
+package org.gitanimals.supports.recap
 
 import io.kotest.assertions.throwables.shouldThrowExactly
 import io.kotest.core.annotation.DisplayName
@@ -7,11 +7,10 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import org.gitanimals.core.ratelimit.RateLimitable
-import org.gitanimals.render.app.GithubRateLimitExceededException
 import java.time.LocalDateTime
 
-@DisplayName("GithubContributionApi 클래스의")
-internal class GithubContributionApiTest : DescribeSpec({
+@DisplayName("GithubRecapApi 클래스의")
+internal class GithubRecapApiTest : DescribeSpec({
 
     describe("getYearlyContributions 메소드는") {
         it("남은 GitHub 한도가 30% 아래면 GitHub 을 호출하지 않고 거절한다") {
@@ -22,10 +21,10 @@ internal class GithubContributionApiTest : DescribeSpec({
                 resetAt = LocalDateTime.parse("2026-12-21T01:00:00"),
                 used = 3501,
             )
-            val githubContributionApi = GithubContributionApi(token = "token", rateLimiter = rateLimiter)
+            val githubRecapApi = GithubRecapApi(token = "token", rateLimiter = rateLimiter)
 
             shouldThrowExactly<GithubRateLimitExceededException> {
-                githubContributionApi.getYearlyContributions("devxb", 2026)
+                githubRecapApi.getYearlyContributions("devxb", 2026)
             }
 
             verify(exactly = 0) { rateLimiter.acquire<Any>(any(), any()) }

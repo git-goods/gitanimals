@@ -1,9 +1,6 @@
-package org.gitanimals.render.controller
+package org.gitanimals.supports.recap
 
 import org.gitanimals.core.ErrorResponse
-import org.gitanimals.render.app.GithubRateLimitExceededException
-import org.gitanimals.render.app.RecapFacade
-import org.gitanimals.render.app.response.RecapResponse
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.GetMapping

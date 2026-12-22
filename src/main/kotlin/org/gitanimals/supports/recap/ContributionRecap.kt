@@ -1,4 +1,4 @@
-package org.gitanimals.render.domain.recap
+package org.gitanimals.supports.recap
 
 import java.time.DayOfWeek
 import java.time.LocalDate

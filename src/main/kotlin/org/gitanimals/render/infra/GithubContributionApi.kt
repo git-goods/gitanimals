@@ -2,8 +2,6 @@ package org.gitanimals.render.infra
 
 import org.gitanimals.core.ratelimit.RateLimitable
 import org.gitanimals.render.app.ContributionApi
-import org.gitanimals.render.app.GithubRateLimitExceededException
-import org.gitanimals.render.domain.recap.YearlyContributions
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.beans.factory.annotation.Value
@@ -118,48 +116,6 @@ class GithubContributionApi(
             }
     }
 
-    override fun getYearlyContributions(username: String, year: Int): YearlyContributions {
-        // acquire(limitPercent) 는 거절할 때마다 Slack 을 보내므로, 공개 조회인 리캡은 한도를 직접 확인한다.
-        rateLimiter.findRateLimit()?.let {
-            if (it.getRemainPercentage() < YEARLY_CONTRIBUTIONS_LIMIT_PERCENT) {
-                throw GithubRateLimitExceededException(
-                    "Cannot get yearly contributions cause github rate limit is low. Try again later."
-                )
-            }
-        }
-
-        return rateLimiter.acquire {
-            return@acquire restClient.post()
-                .header(HttpHeaders.AUTHORIZATION, "Bearer $token")
-                .body(
-                    mapOf(
-                        "query" to contributionCalendarByYearQuery
-                            .replaceFirst(NAME_FIX, username)
-                            .replace(YEAR_FIX, year.toString())
-                            .replace(LAST_YEAR_FIX, (year - 1).toString())
-                    )
-                )
-                .exchange { _, response ->
-                    assertIsSuccess(response)
-
-                    val calendarResponse =
-                        response.bodyTo(ContributionCalendarQueryResponse::class.java)!!
-                    val rateLimit = calendarResponse.data.rateLimit
-
-                    rateLimiter.update(
-                        RateLimitable.RateLimit(
-                            limit = rateLimit.limit,
-                            remaining = rateLimit.remaining,
-                            resetAt = rateLimit.resetAt,
-                            used = rateLimit.used,
-                        )
-                    )
-
-                    return@exchange calendarResponse.toYearlyContributions()
-                }
-        }
-    }
-
     private fun assertIsSuccess(response: RestClient.RequestHeadersSpec.ConvertibleClientHttpResponse) {
         require(response.statusCode.is2xxSuccessful) {
             "Bad request cause status : \"${response.statusText}\" message : \"${
@@ -213,17 +169,9 @@ class GithubContributionApi(
     companion object {
         private const val NAME_FIX = "*{name}"
         private const val YEAR_FIX = "*{year}"
-        private const val LAST_YEAR_FIX = "*{last-year}"
-
-        // 기여 갱신·신규 가입 같은 핵심 흐름이 같은 토큰을 쓰므로, 리캡은 한도가 넉넉할 때만 조회한다.
-        private const val YEARLY_CONTRIBUTIONS_LIMIT_PERCENT = 30.0
 
         private val contributionYearQuery: String =
             ClassPathResource("github-graphql/contribution-year.graphql")
-                .getContentAsString(Charset.defaultCharset())
-
-        private val contributionCalendarByYearQuery =
-            ClassPathResource("github-graphql/contribution-calendar-by-year.graphql")
                 .getContentAsString(Charset.defaultCharset())
 
         private val contributionCountByYearQuery =

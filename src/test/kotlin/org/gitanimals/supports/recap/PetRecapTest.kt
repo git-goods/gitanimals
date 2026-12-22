@@ -1,4 +1,4 @@
-package org.gitanimals.render.domain.recap
+package org.gitanimals.supports.recap
 
 import io.kotest.core.annotation.DisplayName
 import io.kotest.core.spec.style.DescribeSpec

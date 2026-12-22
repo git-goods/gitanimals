@@ -1,11 +1,9 @@
-package org.gitanimals.render.infra
+package org.gitanimals.supports.recap
 
 import io.kotest.assertions.throwables.shouldThrowExactly
 import io.kotest.core.annotation.DisplayName
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.shouldBe
-import org.gitanimals.render.domain.recap.DailyContribution
-import org.gitanimals.render.domain.recap.YearlyContributions
 import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder
 import java.time.LocalDate
 

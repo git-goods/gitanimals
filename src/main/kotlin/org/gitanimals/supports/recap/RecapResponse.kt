@@ -1,11 +1,8 @@
-package org.gitanimals.render.app.response
+package org.gitanimals.supports.recap
 
 import org.gitanimals.core.PersonaGrade
 import org.gitanimals.core.PersonaType
 import org.gitanimals.render.domain.Persona
-import org.gitanimals.render.domain.recap.ContributionRecap
-import org.gitanimals.render.domain.recap.DailyContribution
-import org.gitanimals.render.domain.recap.PetRecap
 import java.time.DayOfWeek
 
 /**
